@@ -13,7 +13,7 @@ int main(void)
 
     srand((unsigned int)time(NULL));
     number = rand() % 101;
-    puts("Guess the number from 0 to 100.");
+    puts("\033[1;35mGuess the number from 0 to 100.\033[0m");
 
     for (;;) {
         char *end;
@@ -23,7 +23,7 @@ int main(void)
         printf("Your guess: ");
         fflush(stdout);
         if (fgets(input, sizeof input, stdin) == NULL) {
-            puts("\nGoodbye!");
+            puts("\033[35m\nGoodbye!\033[0m");
             return 0;
         }
 
@@ -33,7 +33,7 @@ int main(void)
                 while (extra != '\n' && extra != EOF) {
                     extra = getchar();
                 }
-                puts("Please enter a whole number from 0 to 100.");
+                puts("\033[31mPlease enter a whole number from 0 to 100.\033[0m");
                 continue;
             }
         }
@@ -41,24 +41,24 @@ int main(void)
         errno = 0;
         guess = strtol(input, &end, 10);
         if (end == input || errno == ERANGE) {
-            puts("Please enter a whole number from 0 to 100.");
+            puts("\033[31mPlease enter a whole number from 0 to 100.\033[0m");
             continue;
         }
         while (isspace((unsigned char)*end)) {
             end++;
         }
         if (*end != '\0' || guess < 0 || guess > 100) {
-            puts("Please enter a whole number from 0 to 100.");
+            puts("\033[31mPlease enter a whole number from 0 to 100.\033[0m");
             continue;
         }
 
         attempts++;
         if (guess < number) {
-            puts("Higher!");
+            puts("\033[33mHigher!\033[0m");
         } else if (guess > number) {
-            puts("Lower!");
+            puts("\033[33mLower!\033[0m");
         } else {
-            printf("Correct! You guessed it in %lu attempt(s).\n", attempts);
+            printf("\033[1;32mCorrect! You guessed it in %lu attempt(s).\033[0m\n", attempts);
             return 0;
         }
     }
