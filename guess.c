@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#define MIN_NUMBER 0
+#define MAX_NUMBER 100
 
 int main(void)
 {
@@ -12,8 +14,8 @@ int main(void)
     int number;
 
     srand((unsigned int)time(NULL));
-    number = rand() % 101;
-    puts("Guess the number from 0 to 100.");
+    number = MIN_NUMBER + rand() % (MAX_NUMBER - MIN_NUMBER + 1);
+    printf("\033[1;35mGuess the number from %d to %d.\033[0m\n", MIN_NUMBER, MAX_NUMBER);
 
     for (;;) {
         char *end;
@@ -23,8 +25,8 @@ int main(void)
         printf("Your guess: ");
         fflush(stdout);
         if (fgets(input, sizeof input, stdin) == NULL) {
-            puts("\nGoodbye!");
-            return 0;
+            puts("\033[35m\nGoodbye!\033[0m");
+            return EFAULT;
         }
 
         if (strchr(input, '\n') == NULL) {
@@ -33,7 +35,7 @@ int main(void)
                 while (extra != '\n' && extra != EOF) {
                     extra = getchar();
                 }
-                puts("Please enter a whole number from 0 to 100.");
+                printf("\033[31mPlease enter a whole number from %d to %d.\033[0m\n", MIN_NUMBER, MAX_NUMBER);
                 continue;
             }
         }
@@ -41,24 +43,24 @@ int main(void)
         errno = 0;
         guess = strtol(input, &end, 10);
         if (end == input || errno == ERANGE) {
-            puts("Please enter a whole number from 0 to 100.");
+            printf("\033[31mPlease enter a whole number from %d to %d.\033[0m\n",MIN_NUMBER, MAX_NUMBER);
             continue;
         }
         while (isspace((unsigned char)*end)) {
             end++;
         }
-        if (*end != '\0' || guess < 0 || guess > 100) {
-            puts("Please enter a whole number from 0 to 100.");
+        if (*end != '\0' || guess < MIN_NUMBER || guess > MAX_NUMBER) {
+            printf("\033[31mPlease enter a whole number from %d to %d.\033[0m\n", MIN_NUMBER, MAX_NUMBER);
             continue;
         }
 
         attempts++;
         if (guess < number) {
-            puts("Higher!");
+            puts("\033[33mHigher!\033[0m");
         } else if (guess > number) {
-            puts("Lower!");
+            puts("\033[33mLower!\033[0m");
         } else {
-            printf("Correct! You guessed it in %lu attempt(s).\n", attempts);
+            printf("\033[1;32mCorrect! You guessed it in %lu attempt(s).\033[0m\n", attempts);
             return 0;
         }
     }
