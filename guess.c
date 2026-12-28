@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#define MIN_NUMBER 0
+#define MAX_NUMBER 100
 
 int main(void)
 {
@@ -12,8 +14,8 @@ int main(void)
     int number;
 
     srand((unsigned int)time(NULL));
-    number = rand() % 101;
-    puts("\033[1;35mGuess the number from 0 to 100.\033[0m");
+    number = MIN_NUMBER + rand() % (MAX_NUMBER - MIN_NUMBER + 1);
+    printf("\033[1;35mGuess the number from %d to %d.\033[0m\n", MIN_NUMBER, MAX_NUMBER);
 
     for (;;) {
         char *end;
@@ -33,7 +35,7 @@ int main(void)
                 while (extra != '\n' && extra != EOF) {
                     extra = getchar();
                 }
-                puts("\033[31mPlease enter a whole number from 0 to 100.\033[0m");
+                printf("\033[31mPlease enter a whole number from %d to %d.\033[0m\n", MIN_NUMBER, MAX_NUMBER);
                 continue;
             }
         }
@@ -41,14 +43,14 @@ int main(void)
         errno = 0;
         guess = strtol(input, &end, 10);
         if (end == input || errno == ERANGE) {
-            puts("\033[31mPlease enter a whole number from 0 to 100.\033[0m");
+            printf("\033[31mPlease enter a whole number from %d to %d.\033[0m\n",MIN_NUMBER, MAX_NUMBER);
             continue;
         }
         while (isspace((unsigned char)*end)) {
             end++;
         }
-        if (*end != '\0' || guess < 0 || guess > 100) {
-            puts("\033[31mPlease enter a whole number from 0 to 100.\033[0m");
+        if (*end != '\0' || guess < MIN_NUMBER || guess > MAX_NUMBER) {
+            printf("\033[31mPlease enter a whole number from %d to %d.\033[0m\n", MIN_NUMBER, MAX_NUMBER);
             continue;
         }
 
