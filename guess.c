@@ -26,7 +26,7 @@ int main(void)
         fflush(stdout);
         if (fgets(input, sizeof input, stdin) == NULL) {
             puts("\033[35m\nGoodbye!\033[0m");
-            return 0;
+            return EFAULT;
         }
 
         if (strchr(input, '\n') == NULL) {
