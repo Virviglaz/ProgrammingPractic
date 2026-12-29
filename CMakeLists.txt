@@ -7,3 +7,10 @@ set_target_properties(guess-number PROPERTIES
     C_STANDARD_REQUIRED ON
     C_EXTENSIONS OFF
 )
+
+add_executable(students students.c)
+set_target_properties(students PROPERTIES
+    C_STANDARD 11
+    C_STANDARD_REQUIRED ON
+    C_EXTENSIONS OFF
+)
